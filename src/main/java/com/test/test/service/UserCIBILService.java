@@ -36,4 +36,13 @@ public class UserCIBILService {
     public List<UserCIBIL> getUserCIBILList() {
         return userCIBILList;
     }
+    
+    public UserCIBIL addUserCIBIL(UserCIBIL userCIBIL) {
+        if (userCIBILList == null) {
+            userCIBILList = new ArrayList<>();
+        }
+        userCIBILList.add(userCIBIL);
+        return userCIBIL;
+    }
+
 }
