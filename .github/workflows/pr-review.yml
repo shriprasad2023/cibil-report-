@@ -1,0 +1,28 @@
+name: PR Code Review
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  sonar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up JDK
+        uses: actions/setup-java@v3
+        with:
+          java-version: 17
+          distribution: 'temurin'
+
+      - name: SonarQube Scan
+        uses: sonarsource/sonarqube-scan-action@v2
+        with:
+          args: >
+            -Dsonar.projectKey=my-project
+            -Dsonar.sources=.
+        env:
+          SONAR_TOKEN: sqa_c3f19bf863280796d0e1685efd4a928a7de3dccb
+          SONAR_HOST_URL: https://garnetlike-nondefensible-georgiana.ngrok-free.dev
