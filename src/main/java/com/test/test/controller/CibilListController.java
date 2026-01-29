@@ -32,8 +32,10 @@ public class CibilListController {
 		return new ResponseEntity<>(userCIBILService.getUserCIBILList(), HttpStatus.OK);
 	}
 
+	
 	@PutMapping("add-user")
 	public ResponseEntity<UserCIBIL> addUser(@RequestBody UserCIBIL userCIBIL) {
+		System.out.println("Test");
 	    UserCIBIL savedUser = userCIBILService.addUserCIBIL(userCIBIL);
 	    return new ResponseEntity<>(savedUser, HttpStatus.CREATED);
 	}
